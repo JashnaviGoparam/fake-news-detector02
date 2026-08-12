@@ -1,47 +1,77 @@
-export default function Page() {
+'use client'
+
+import Link from 'next/link'
+import { ArrowRight, ShieldCheck, Globe2, ListChecks, Eye } from 'lucide-react'
+import { buttonVariants } from '@/components/ui/button'
+import { cn } from '@/lib/utils'
+import { useLanguage } from '@/components/language-provider'
+import { DetectorTool } from '@/components/detector-tool'
+
+export default function HomePage() {
+  const { t } = useLanguage()
+
+  const stats = [
+    { icon: Globe2, label: t('stat1'), value: t('stat1v') },
+    { icon: ListChecks, label: t('stat2'), value: t('stat2v') },
+    { icon: Eye, label: t('stat3'), value: t('stat3v') },
+  ]
+
   return (
-    <main
-      style={{
-        colorScheme: 'light dark',
-        position: 'relative',
-        display: 'flex',
-        minHeight: '100vh',
-        alignItems: 'center',
-        justifyContent: 'center',
-        backgroundColor: 'light-dark(#fff, #000)',
-        color: 'light-dark(#000, #fff)',
-      }}
-    >
-      <svg
-        aria-hidden="true"
-        style={{ width: 80, height: 80 }}
-        width={80}
-        height={80}
-        fill="none"
-        viewBox="0 0 20 20"
-        xmlns="http://www.w3.org/2000/svg"
-        stroke="currentColor"
-        strokeWidth="0.5"
-      >
-        <path
-          d="M14.2 14.2H17V6.9375C17 4.76288 15.2371 3 13.0625 3H5.8V5.8M14.2 14.2V7.79063L7.79062 14.2H14.2ZM14.2 14.2V17H6.9375C4.76288 17 3 15.2371 3 13.0625V5.8H5.8M5.8 5.8V12.2313L12.2313 5.8H5.8Z"
-          strokeLinejoin="round"
+    <div>
+      {/* Hero */}
+      <section className="relative overflow-hidden border-b border-border">
+        <div
+          className="pointer-events-none absolute inset-0 opacity-[0.4]"
+          style={{
+            backgroundImage:
+              'radial-gradient(circle at 20% 20%, oklch(0.48 0.19 264 / 0.12), transparent 40%), radial-gradient(circle at 80% 0%, oklch(0.6 0.14 155 / 0.1), transparent 35%)',
+          }}
+          aria-hidden
         />
-      </svg>
-      <p
-        style={{
-          position: 'absolute',
-          left: '50%',
-          top: 'calc(50% + 56px)',
-          transform: 'translateX(-50%)',
-          whiteSpace: 'nowrap',
-          fontSize: '14px',
-          fontWeight: 500,
-          color: 'light-dark(#71717a, #a1a1aa)',
-        }}
-      >
-        Your v0 generation will show here.
-      </p>
-    </main>
+        <div className="relative mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-20">
+          <div className="inline-flex items-center gap-2 rounded-full border border-border bg-card px-3 py-1 text-xs font-medium text-muted-foreground">
+            <ShieldCheck className="h-3.5 w-3.5 text-primary" aria-hidden />
+            {t('heroBadge')}
+          </div>
+          <h1 className="mt-5 max-w-3xl text-balance text-4xl font-bold tracking-tight sm:text-5xl">
+            {t('heroTitle')}
+          </h1>
+          <p className="mt-4 max-w-2xl text-pretty text-base leading-relaxed text-muted-foreground sm:text-lg">
+            {t('heroSubtitle')}
+          </p>
+          <div className="mt-7 flex flex-wrap gap-3">
+            <Link href="#detector" className={cn(buttonVariants({ size: 'lg' }), 'px-4')}>
+              {t('heroCtaTry')}
+              <ArrowRight className="h-4 w-4" aria-hidden />
+            </Link>
+            <Link
+              href="/model"
+              className={cn(buttonVariants({ variant: 'outline', size: 'lg' }), 'px-4')}
+            >
+              {t('heroCtaLearn')}
+            </Link>
+          </div>
+
+          <dl className="mt-12 grid gap-4 sm:grid-cols-3">
+            {stats.map((s) => (
+              <div key={s.label} className="rounded-2xl border border-border bg-card p-5">
+                <s.icon className="h-5 w-5 text-primary" aria-hidden />
+                <dt className="mt-3 text-xs font-medium uppercase tracking-wide text-muted-foreground">
+                  {s.label}
+                </dt>
+                <dd className="mt-1 text-base font-semibold">{s.value}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      </section>
+
+      {/* Detector */}
+      <section id="detector" className="scroll-mt-20 bg-muted/40">
+        <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-16">
+          <DetectorTool />
+        </div>
+      </section>
+    </div>
   )
 }
